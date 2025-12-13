@@ -8,9 +8,10 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <link rel="stylesheet" href="./css/styles.css" />
-    <link rel="shortcut icon" href="./img/kanelas.ico" type="image/x-icon" />
+    <link rel="shortcut icon" href="./img/favicon.png" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="manifest" href="./manifest.json">
     <link
       href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;600;800&display=swap"
       rel="stylesheet"
@@ -24,10 +25,13 @@
           <img src="./img/kanelas.png" alt="logo kanelas" />
         </div>
 
+        <!-- Botón menú hamburguesa -->
         <button id="btnMenu" class="btnMenu" aria-label="Abrir menú">
           <span></span><span></span><span></span>
         </button>
+        
 
+        <!-- MENÚ -->
         <div class="menu" id="menuNav">
           <nav>
             <ul class="item">
@@ -38,25 +42,10 @@
               <li><a href="#acercade">Acerca de</a></li>
             </ul>
           </nav>
-        </div>
-
-        <div class="buscador">
-          <li>
-            <form id="formBuscar" onsubmit="return false;">
-              <input
-                type="text"
-                class="buscarOculto"
-                name="buscar"
-                id="input_buscar"
-                placeholder="Ingresa qué quieres buscar"
-              />
-              <a id="buscando" title="Buscar">
-                <i class="fa-solid fa-magnifying-glass"></i>
-              </a>
-            </form>
-          </li>
+          <button id="logoutBtn" class="logoutBtn">Cerrar Sesión</button>
         </div>
       </div>
+      
     </header>
 
     <main class="main" id="main">
@@ -194,5 +183,13 @@
       src="https://kit.fontawesome.com/a8c062133a.js"
       crossorigin="anonymous"
     ></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then(() => console.log('SW registrado'))
+          .catch(err => console.warn('Registro SW falló:', err));
+      }
+    </script>
+
   </body>
 </html>

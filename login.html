@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4b4949">
+  <title>Glamour & Style - Iniciar Sesión</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="login-body">
+
+  <!-- LOGO CENTRADO -->
+  <header class="header" style="justify-content:center; text-align:center;">
+    <div class="container header-inner" style="justify-content:center;">
+      <div class="logo">
+        <img src="/img/kanelas.png" alt="Logo Glamour & Style">
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DEL LOGIN -->
+  <main class="main-login" role="main">
+
+    <!-- TARJETA DE LOGIN -->
+    <section class="login-container" aria-labelledby="login-heading">
+      <h2 id="login-heading" style="text-align:center;">INICIAR SESIÓN</h2>
+
+      <form id="loginForm" class="login-form" autocomplete="on">
+        <label for="loginUsername">Usuario</label>
+        <input id="loginUsername" name="username" placeholder="Ingresa tu usuario" required autocomplete="username" />
+
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" name="password" type="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password" />
+
+        <button type="submit" class="btn" style="width:100%;">Ingresar</button>
+        <div id="loginMsg" class="msg" aria-live="polite"></div>
+      </form>
+
+      <p class="aux-text" style="margin-top:12px; text-align:center;">
+        ¿Aún no tienes una cuenta?
+        <button id="showRegisterBtn" class="link-btn" aria-controls="registerCard" aria-expanded="false">
+          Regístrate aquí
+        </button>
+      </p>
+    </section>
+
+    <!-- TARJETA DE REGISTRO (OCULTA POR CSS, YA NO POR visually-hidden) -->
+    <section id="registerCard" class="auth-card register-card" aria-labelledby="register-heading" role="region">
+      <h2 id="register-heading" style="text-align:center;">Crear cuenta</h2>
+
+      <form id="registerForm" class="auth-form" autocomplete="on">
+
+        <label for="regUsername">Usuario</label>
+        <input id="regUsername" name="username" placeholder="Elige un usuario" required autocomplete="username" />
+
+        <label for="regEmail">Correo</label>
+        <input id="regEmail" name="email" type="email" placeholder="tu@correo.com"
+               required autocomplete="email" />
+
+        <label for="regPassword">Contraseña</label>
+        <input id="regPassword" name="password" type="password" 
+               placeholder="Crea una contraseña" required minlength="6" autocomplete="new-password" />
+
+        <label for="regConfirm">Confirmar contraseña</label>
+        <input id="regConfirm" name="confirm" type="password"
+               placeholder="Repite la contraseña" required minlength="6" autocomplete="new-password" />
+
+        <button type="submit" class="btn" style="width:100%;">Registrar</button>
+        <div id="registerMsg" class="msg" aria-live="polite"></div>
+      </form>
+
+      <p class="aux-text" style="margin-top:12px; text-align:center;">
+        ¿Ya tienes cuenta?
+        <button id="backToLoginBtn" class="link-btn">Inicia sesión</button>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container container_footer">
+      <small>Glamour & Style © 2025 | Todos los derechos reservados</small>
+    </div>
+  </footer>
+
+  <script src="/scripts/login.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.log('SW registrado'))
+        .catch(err => console.warn('Registro SW falló:', err));
+      }
+  </script>
+</body>
+</html>
