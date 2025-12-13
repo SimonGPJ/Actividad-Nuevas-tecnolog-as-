@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/styles.css" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon" />
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>Glamour & Style</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <img src="/img/kanelas.png" alt="logo kanelas" />
+        </div>
+
+        <!-- Botón menú -->
+        <button id="btnMenu" class="btnMenu" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- MENÚ -->
+        <div class="menu" id="menuNav">
+          <nav>
+            <ul class="item">
+              <li><a href="#principal">Principal</a></li>
+              <li><a href="#historia">Historia</a></li>
+              <li><a href="#servicios">Servicios</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+              <li><a href="#acercade">Acerca de</a></li>
+            </ul>
+          </nav>
+          <button id="logoutBtn" class="logoutBtn">Cerrar Sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <!-- Principal -->
+      <section class="container_p" id="principal">
+        <h1>Consulta las Ofertas en Accesorios</h1>
+        <p class="offert">
+          Descubre las últimas ofertas en accesorios que combinan estilo,
+          comodidad y elegancia. En Glamour & Style queremos que cada detalle
+          refleje tu personalidad.
+        </p>
+      </section>
+
+      <!-- Historia -->
+      <section class="containers container_history" id="historia">
+        <h2 class="subTitle">Historia</h2>
+        <p class="text_history">
+          Glamour & Style nació del sueño de dos apasionados por la moda.
+        </p>
+        <button type="button" class="up">Arriba</button>
+      </section>
+
+      <!-- Servicios -->
+      <section class="containers container_services" id="servicios">
+        <h2 class="subTitle">Servicios</h2>
+
+        <div class="service">
+          <h3 class="subService">Venta de Accesorios</h3>
+          <p>Accesorios diseñados para resaltar tu estilo.</p>
+          <img src="/img/servicio1.png" alt="Venta de Accesorios" />
+        </div>
+
+        <div class="service">
+          <h3 class="subService">Zapatos Deportivos</h3>
+          <p>Comodidad y diseño para cada paso.</p>
+          <img src="/img/servicio2.png" alt="Zapatos Deportivos" />
+        </div>
+
+        <div class="service">
+          <h3 class="subService">Ropa a la Medida</h3>
+          <p>Prendas únicas que se adaptan a ti.</p>
+          <img src="/img/servicio3.png" alt="Ropa a la Medida" />
+        </div>
+
+        <button type="button" class="up">Arriba</button>
+      </section>
+
+      <!-- Contacto -->
+      <section class="containers container_contact" id="contacto">
+        <h2 class="subTitle">Contacto</h2>
+
+        <form id="form" class="form" novalidate>
+          <label>Nombres:</label>
+          <input type="text" id="names" />
+
+          <label>Apellidos:</label>
+          <input type="text" id="lastNames" />
+
+          <label>Correo:</label>
+          <input type="email" id="mail" />
+
+          <label>Celular:</label>
+          <input type="number" id="celphone" />
+
+          <button type="submit">Enviar</button>
+          <button type="reset">Limpiar</button>
+        </form>
+
+        <button type="button" class="up">Arriba</button>
+      </section>
+
+      <!-- Acerca de -->
+      <section class="containers container_acercade" id="acercade">
+        <h2 class="subTitle">Acerca de</h2>
+        <p>La moda es una forma de vida.</p>
+        <button type="button" class="up">Arriba</button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Glamour & Style © 2025</p>
+      <ul>
+        <li>
+          <img src="/img/facebook.png" alt="Facebook" />
+        </li>
+        <li>
+          <img src="/img/instagram.png" alt="Instagram" />
+        </li>
+      </ul>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/scripts/sintaxis.js"></script>
+    <script src="https://kit.fontawesome.com/a8c062133a.js" crossorigin="anonymous"></script>
+
+    <!-- Service Worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker
+          .register('/service-worker.js')
+          .then(() => console.log('Service Worker registrado'))
+          .catch(err => console.warn('SW falló:', err));
+      }
+    </script>
+  </body>
+</html>
